@@ -1,5 +1,5 @@
-import { View, Text, StyleSheet } from 'react-native';
-import styles from './Styles';
+import { View, Text } from 'react-native';
+import { styles } from './Styles';
 
 export default function ReviewsScreen() {
     return (

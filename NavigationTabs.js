@@ -4,6 +4,7 @@ import NewsScreen from './screens/NewsScreen';
 import ReviewsScreen from './screens/ReviewsScreen';
 import GuidesScreen from './screens/GuidesScreen';
 import LoginScreen from './screens/LoginScreen';
+import AdminWebScreen from './screens/AdminWebScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -14,6 +15,7 @@ export default function NavigationTabs() {
             <Tab.Screen name="Огляди" component={ReviewsScreen} />
             <Tab.Screen name="Гайди" component={GuidesScreen} />
             <Tab.Screen name="Вхід" component={LoginScreen} />
+            <Tab.Screen name="Admin" component={AdminWebScreen} />
         </Tab.Navigator>
     );
 }
