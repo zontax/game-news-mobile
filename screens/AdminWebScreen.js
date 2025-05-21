@@ -1,9 +1,9 @@
-import { WebView } from 'react-native-webview';
+import { WebView } from 'react-native-webview'
 
 export default function AdminWebScreen() {
-    webUrl = 'https://jabocrack1.gitbook.io/shabloni-igrovogo-programmirovaniya/povedencheskie-shabloni-behavioral-patterns/obekt-tip-type-object'
+    webUrl = process.env.EXPO_PUBLIC_ADMIN_URL
 
     return (
         <WebView source={{ uri: webUrl }} />
-    );
+    )
 }

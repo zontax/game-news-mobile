@@ -1,26 +1,36 @@
-import React from 'react';
-import styled from 'styled-components/native';
-import { Alert, StatusBar } from 'react-native';
-import axios from 'axios';
+import React from 'react'
+import styled from 'styled-components/native'
+import { Alert, StatusBar } from 'react-native'
 
 export default function LoginScreen() {
-    const [username, setUsername] = React.useState('');
-    const [password, setPassword] = React.useState('');
+    const [username, setUsername] = React.useState('')
+    const [password, setPassword] = React.useState('')
+    const apiUrl = process.env.EXPO_PUBLIC_API_URL
 
     const handleLogin = async () => {
         try {
-            const response = await axios.post('https://your-django-domain.com/api/token/', {
-                username,
-                password,
-            });
+            const response = await fetch(`${apiUrl}/api/token/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    username,
+                    password,
+                }),
+            })
 
-            const { access, refresh } = response.data;
-            Alert.alert('Успішний вхід', `Access Token:\n${access.slice(0, 20)}...`);
-            // TODO: AsyncStorage
+            if (!response.ok) {
+                const errorData = await response.json()
+                throw new Error(errorData.detail || 'Щось пішло не так')
+            }
+
+            const data = await response.json();
+            Alert.alert('Успішний вхід', `Access Token:\n${data.access.slice(0, 20)}...`)
         } catch (error) {
-            Alert.alert('Помилка входу', error.response?.data?.detail || 'Щось пішло не так');
+            Alert.alert('Помилка входу', error.message)
         }
-    };
+    }
 
     return (
         <Container>
@@ -46,7 +56,7 @@ export default function LoginScreen() {
 
             <StatusBar style="auto" />
         </Container>
-    );
+    )
 }
 
 const Container = styled.View`
