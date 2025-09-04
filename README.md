@@ -1,0 +1,3 @@
+
+# Run expo
+npm start
