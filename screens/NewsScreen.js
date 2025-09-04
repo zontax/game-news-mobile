@@ -8,17 +8,17 @@ export default function NewsScreen() {
     const [news, setNews] = useState([])
     const [isLoading, setLoading] = useState(true)
     const navigation = useNavigation()
-    const apiKey = process.env.EXPO_PUBLIC_API_KEY
-    const apiUrl = process.env.EXPO_PUBLIC_TEST_API_URL
-    const count = 20
+    const apiUrl = process.env.EXPO_PUBLIC_API_URL
 
     const loadNews = async () => {
         try {
             setLoading(true)
             const response = await fetch(
-                `${apiUrl}/v2/everything?q=game&from=2025-04-21&sortBy=publishedAt&apiKey=${apiKey}`);
-            const data = await response.json()
-            setNews(data.articles.slice(0, count))
+                `${apiUrl}/api/posts/`);
+
+            const text = await response.text(); // Ensure text is defined
+            const data = JSON.parse(text); // Manually parse to catch errors
+            setNews(data)
         } catch (error) {
             Alert.alert('Помилка', 'Не вдалося завантажити новини')
         } finally {
@@ -46,11 +46,11 @@ export default function NewsScreen() {
                 onRefresh={loadNews}
                 refreshing={isLoading}
                 renderItem={({ item }) => (
-                    <NewsItem onPress={() => navigation.navigate('Новина', { url: item.url })}>
-                        <NewsImage source={{ uri: item.urlToImage }} />
+                    <NewsItem onPress={() => navigation.navigate('Новина', { postId: item.id })}>
+                        <NewsImage source={{ uri: `${apiUrl}${item.image}` }} />
                         <TextContainer>
                             <NewsTitle>{item.title}</NewsTitle>
-                            <NewsDate>{new Date(item.publishedAt).toLocaleDateString()}</NewsDate>
+                            <NewsDate>{new Date(item.created_date).toLocaleDateString()}</NewsDate>
                         </TextContainer>
                     </NewsItem>
                 )}
