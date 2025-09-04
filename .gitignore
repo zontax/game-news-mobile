@@ -35,5 +35,9 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# AI integration
+.geminiignore
+GEMINI.md
+
 # secrets
 .env*
